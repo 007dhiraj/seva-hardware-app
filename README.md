@@ -6,7 +6,7 @@ This repository builds a **debug-signed APK for direct Android installation**. I
 
 - Local mobile-number + PIN account on one device (no OTP); PINs use salted PBKDF2-SHA256 hashes (120,000 iterations), and the login screen is shown on each cold app start instead of auto-signing in.
 - Sales invoices: cash, credit and sale-return entries; amount/percentage discounts; optional hamali, delivery, packaging/box or other charges with a separately entered GST rate; invoice IDs by financial year; print/share bill details and WhatsApp message hand-off.
-- Purchase entries with amount/percentage discounts, optional additional charges and a separately entered GST rate; supplier records and stock updates (new purchased products are added to the product list).
+- Purchase entries with amount/percentage discounts, optional additional charges and a separately entered GST rate; supplier records and stock updates (new purchased products are added to the product list). Purchase history and supplier ledgers also open printable/shareable purchase records; these are internal records, not supplier tax invoices.
 - Product master with unit, HSN, opening stock, low-stock level, sale/purchase rates and editable GST percentage.
 - Customer/supplier records, party ledgers, receipts and payments.
 - Expenses, dashboard with current-month net sales and percentage change vs the previous month, basic period reports; CSV export.

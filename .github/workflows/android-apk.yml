@@ -75,6 +75,8 @@ jobs:
           node scripts/apply-monthly-sales.js
           node --check scripts/apply-build-info.js
           node scripts/apply-build-info.js
+          node --check scripts/apply-purchase-invoice.js
+          node scripts/apply-purchase-invoice.js
 
       - name: Install Node dependencies
         run: npm install --no-audit --no-fund
@@ -178,6 +180,7 @@ jobs:
           if (!app.includes("a.download='free-bill-transactions-")) throw new Error('CSV export branding is incorrect');
           if (!core.includes('function partyLedgerRows(party, data)') || !app.includes('Core.partyLedgerRows(p, db)')) throw new Error('Party ledger running-balance logic is missing');
           if (!core.includes('function monthlySalesComparison(') || !app.includes('Core.monthlySalesComparison(db.sales,today())')) throw new Error('Current-month sales comparison is missing');
+          if (!core.includes('function purchaseInvoiceText(') || !app.includes('function showPurchaseInvoice(b)') || !app.includes('data-view-purchase=')) throw new Error('Purchase history view/share/print is missing');
           if (core.includes('Seva Hardware Business Manager')) throw new Error('Legacy backup metadata remains');
           if (manifest.name !== 'Free Bill' || manifest.short_name !== 'Free Bill') throw new Error('Manifest branding is incorrect');
           if (sw.includes('seva-hardware')) throw new Error('Legacy service-worker cache name remains');
