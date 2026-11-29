@@ -77,7 +77,7 @@ const actionStart = app.indexOf("    const actions = x.kind === 'sale' ? ");
 if (actionStart >= 0) {
   const actionEnd = app.indexOf(';', actionStart) + 1;
   if (actionEnd <= actionStart) throw new Error('Party-ledger action statement is incomplete.');
-  const newActions = String.raw\`    const actions = x.kind === 'sale' ? '<button class="link" onclick="openLedgerSale(\\'' + esc(x.ref) + '\\')">View Bill</button><button class="link" onclick="whatsappInvoice(\\'' + esc(x.ref) + '\\')">WhatsApp</button>' : x.kind === 'purchase' ? '<button class="link" onclick="openLedgerPurchase(\\'' + esc(x.ref) + '\\')">View Purchase</button>' : '<span class="muted">Payment entry</span>';\`;
+  const newActions = "    const actions = x.kind === 'sale' ? '<button class=\"link\" onclick=\"openLedgerSale(\\'' + esc(x.ref) + '\\')\">View Bill</button><button class=\"link\" onclick=\"whatsappInvoice(\\'' + esc(x.ref) + '\\')\">WhatsApp</button>' : x.kind === 'purchase' ? '<button class=\"link\" onclick=\"openLedgerPurchase(\\'' + esc(x.ref) + '\\')\">View Purchase</button>' : '<span class=\"muted\">Payment entry</span>';";
   app = app.slice(0, actionStart) + newActions + app.slice(actionEnd);
 } else if (!app.includes('openLedgerPurchase(')) throw new Error('Party-ledger purchase action anchor changed.');
 const clickAnchor = "let vs=e.target.closest('[data-view-sale]');if(vs){let b=db.sales.find(x=>x.id===vs.dataset.viewSale);if(b)showInvoice(b)}";
