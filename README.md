@@ -11,6 +11,7 @@ This repository builds a **debug-signed APK for direct Android installation**. I
 - Customer/supplier records, party ledgers, receipts and payments.
 - Expenses, dashboard with current-month net sales and percentage change vs the previous month, basic period reports; CSV export.
 - JSON backup and restore. Restore validates the backup type/account, asks for confirmation before replacing data, and leaves current records unchanged if cancelled or if storage rejects the write. Backup metadata intentionally excludes the local account PIN.
+- Local-storage recovery protection: malformed or unreadable business data is not silently replaced with an empty database; normal saves and exports are blocked until a valid backup is restored or the user explicitly resets the account.
 - CSV export includes subtotal, discount, taxable value, additional charges, charge GST, total GST, total and paid amount.
 - Android back navigation through the in-app page history.
 
@@ -33,6 +34,7 @@ Open **More → Settings & Backup → Build information** to see the CI run numb
 - On Android, use the share sheet to save the JSON backup to Files/Drive or send it to a private location. Keep it confidential.
 - To restore, select the backup JSON file from **Restore backup**. Restore replaces the current account data.
 - Export backups regularly and before app updates, phone replacement, clearing app storage, or uninstalling. Test a backup on a spare device before relying on it.
+- If the app reports unreadable local data, do not clear storage. Restore a known-good JSON backup first; the app blocks ordinary saves/exports so they cannot overwrite the damaged record.
 
 ## Important limitations and privacy
 

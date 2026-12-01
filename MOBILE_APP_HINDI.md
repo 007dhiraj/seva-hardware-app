@@ -18,6 +18,7 @@ Sales cash/credit/return invoices, sales और purchase discounts, hamali/deliv
 
 ## Backup और restore
 More → Settings & Backup → Download full backup चुनें। Android share sheet से JSON backup को Files/Drive में सुरक्षित रखें। Restore backup में JSON file चुनें; restore मौजूदा account data replace करता है। Phone बदलने, app update करने या uninstall करने से पहले backup लें।
+अगर stored data पढ़ने में error आए, app नया खाली data पुराने data के ऊपर save नहीं करेगा। पहले सही JSON backup restore करें; storage clear न करें।
 
 ## Data, privacy और GST की सीमाएँ
 - Data इसी फोन के app storage में रहता है। Cloud database, multi-branch login और automatic cross-device sync अभी लागू नहीं हैं।

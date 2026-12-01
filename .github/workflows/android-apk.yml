@@ -77,6 +77,8 @@ jobs:
           node scripts/apply-build-info.js
           node --check scripts/apply-purchase-invoice.js
           node scripts/apply-purchase-invoice.js
+          node --check scripts/apply-storage-recovery.js
+          node scripts/apply-storage-recovery.js
 
       - name: Install Node dependencies
         run: npm install --no-audit --no-fund
@@ -149,6 +151,7 @@ jobs:
           node --check www/business-core.js
           node --check www/app.js
           node --check scripts/apply-data-safety.js
+          node --check scripts/apply-storage-recovery.js
           node - <<'NODE'
           const fs = require('node:fs');
           const html = fs.readFileSync('www/index.html', 'utf8');
@@ -176,6 +179,7 @@ jobs:
           if (!fs.existsSync('tests/additional-charges.test.js')) throw new Error('Additional charge and backup safety tests are missing');
           if (!core.includes('function withAdditionalCharges(') || !app.includes('Core.withAdditionalCharges')) throw new Error('Additional charge calculation is missing');
           if (!app.includes('const candidate={...fresh()') || !app.includes('if(!confirm(') || !app.includes('db=candidate')) throw new Error('Backup restore must validate and confirm before replacing data');
+          if (!app.includes('function saveDB(allowCorruptReplace=false)') || !app.includes('if(saveDB(true))location.reload()') || !app.includes('dbLoadError')) throw new Error('Corrupt local storage must be preserved until explicit restore/reset');
           if (!app.includes('db.sales.pop();db.parties=previous.parties') || !app.includes('db.purchases.pop();db.products=previous.products')) throw new Error('Invoice writes must roll back if local storage fails');
           if (!app.includes("a.download='free-bill-transactions-")) throw new Error('CSV export branding is incorrect');
           if (!core.includes('function partyLedgerRows(party, data)') || !app.includes('Core.partyLedgerRows(p, db)')) throw new Error('Party ledger running-balance logic is missing');
